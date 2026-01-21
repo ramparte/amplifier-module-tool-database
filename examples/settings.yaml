@@ -1,0 +1,102 @@
+# Example Database Configuration
+# Copy this to .amplifier/settings.yaml in your project
+
+tools:
+  database:
+    # ==========================================
+    # Global Safety Settings
+    # ==========================================
+    
+    # Default mode for all connections (read_only or read_write)
+    default_mode: read_only
+    
+    # Maximum rows a single query can return
+    max_rows: 1000
+    
+    # Default row limit when not specified
+    default_limit: 100
+    
+    # Query timeout in seconds
+    query_timeout: 30
+    
+    # ==========================================
+    # Named Connections
+    # ==========================================
+    
+    connections:
+      # -------------------------------------
+      # Development Databases
+      # -------------------------------------
+      
+      # Local SQLite database
+      local_app:
+        type: sqlite
+        path: "./data/app.db"
+        mode: read_only
+      
+      # In-memory temporary database
+      temp_db:
+        type: sqlite
+        path: ":memory:"
+        mode: read_only
+      
+      # Test database
+      test_db:
+        type: sqlite
+        path: "./tests/fixtures/test.db"
+        mode: read_only
+      
+      # -------------------------------------
+      # Production Databases (using env vars)
+      # -------------------------------------
+      
+      # Production read-only replica
+      prod_readonly:
+        type: sqlite
+        path: "${PROD_DB_PATH}"
+        mode: read_only
+      
+      # Analytics warehouse
+      analytics:
+        type: sqlite
+        path: "${ANALYTICS_DB_PATH:-./data/analytics.db}"
+        mode: read_only
+      
+      # -------------------------------------
+      # Shared/Team Databases
+      # -------------------------------------
+      
+      # Shared team database on network mount
+      shared_team:
+        type: sqlite
+        path: "/mnt/shared/team.db"
+        mode: read_only
+      
+      # Research database
+      research_data:
+        type: sqlite
+        path: "${RESEARCH_DB_PATH:-./data/research.db}"
+        mode: read_only
+      
+      # -------------------------------------
+      # User-specific Databases
+      # -------------------------------------
+      
+      # User's personal database
+      user_db:
+        type: sqlite
+        path: "${HOME}/.local/share/myapp/user.db"
+        mode: read_only
+
+# ==========================================
+# Environment Variables Reference
+# ==========================================
+# 
+# Set these in your environment:
+# 
+# export PROD_DB_PATH=/path/to/prod.db
+# export ANALYTICS_DB_PATH=/path/to/analytics.db
+# export RESEARCH_DB_PATH=/path/to/research.db
+# 
+# Or use defaults:
+# ${VAR:-default_value}

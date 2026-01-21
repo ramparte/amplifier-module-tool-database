@@ -1,0 +1,17 @@
+pyyaml>=6.0
+
+[all]
+amplifier-module-tool-database[dev,mysql,postgres]
+
+[dev]
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+ruff>=0.1.0
+pyright>=1.1.0
+
+[mysql]
+pymysql>=1.1.0
+
+[postgres]
+psycopg2-binary>=2.9.0
